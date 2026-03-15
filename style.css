@@ -1,0 +1,250 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:          #f0f2f5;
+  --card-bg:     #ffffff;
+  --primary:     #6366f1;
+  --primary-hov: #4f46e5;
+  --text:        #1e293b;
+  --text-muted:  #94a3b8;
+  --border:      #e2e8f0;
+  --done-text:   #94a3b8;
+  --radius:      12px;
+  --shadow:      0 4px 24px rgba(0, 0, 0, 0.08);
+  --transition:  150ms ease;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  background: var(--bg);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 48px 16px;
+  color: var(--text);
+}
+
+.app {
+  width: 100%;
+  max-width: 540px;
+}
+
+/* ── Header ──────────────────────────────────────── */
+
+.app-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.app-header h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  letter-spacing: 0.35em;
+  color: var(--primary);
+}
+
+/* ── Input ───────────────────────────────────────── */
+
+.input-wrapper {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+#new-todo {
+  width: 100%;
+  padding: 16px 20px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  background: transparent;
+  color: var(--text);
+  border-radius: var(--radius);
+}
+
+#new-todo::placeholder {
+  color: var(--text-muted);
+}
+
+/* ── Card ────────────────────────────────────────── */
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* ── Todo list ───────────────────────────────────── */
+
+#todo-list {
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition);
+}
+
+.todo-item:last-child {
+  border-bottom: none;
+}
+
+.todo-item:hover {
+  background: #fafbfc;
+}
+
+/* Custom circular checkbox */
+.check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+  cursor: pointer;
+  background: none;
+  display: grid;
+  place-items: center;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.check:hover {
+  border-color: var(--primary);
+}
+
+.todo-item.completed .check {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.todo-item.completed .check::after {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 10px;
+  border: 2px solid #fff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg) translateY(-1px);
+}
+
+.todo-text {
+  flex: 1;
+  font-size: 1rem;
+  line-height: 1.5;
+  word-break: break-word;
+  color: var(--text);
+  transition: color var(--transition);
+}
+
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: var(--done-text);
+}
+
+.delete-btn {
+  opacity: 0;
+  color: var(--text-muted);
+  font-size: 1rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  border-radius: 6px;
+  line-height: 1;
+  transition: opacity var(--transition), color var(--transition), background var(--transition);
+  flex-shrink: 0;
+}
+
+.todo-item:hover .delete-btn {
+  opacity: 1;
+}
+
+.delete-btn:hover {
+  color: #ef4444;
+  background: #fef2f2;
+}
+
+/* ── Footer ──────────────────────────────────────── */
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#items-left {
+  min-width: 80px;
+}
+
+.filters {
+  display: flex;
+  gap: 4px;
+}
+
+.filter-btn {
+  padding: 4px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  transition: all var(--transition);
+}
+
+.filter-btn:hover {
+  color: var(--primary);
+}
+
+.filter-btn.active {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+#clear-completed {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: color var(--transition);
+  white-space: nowrap;
+}
+
+#clear-completed:hover {
+  color: var(--text);
+}
+
+/* ── Empty state ─────────────────────────────────── */
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ── Responsive ──────────────────────────────────── */
+
+@media (max-width: 400px) {
+  .card-footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+}
